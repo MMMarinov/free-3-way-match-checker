@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Free 3-Way Match Invoice Checker | Offline PO, GRN &amp; Invoice Reconciliation</title>
-<meta name="description" content="Free browser-based 3-way invoice matching tool for QuickBooks Online, Xero, NetSuite, and Excel exports. Catch duplicate bills, over-billing, vendor mismatches, and price creep 100% locally with zero cloud uploads." />
+<meta name="description" content="Free browser-based 3-way invoice matching tool for CSV files. Catch duplicate bills, over-billing, vendor mismatches, and price creep 100% locally with zero cloud uploads." />
 <meta name="keywords" content="3-way match tool, three way invoice matching, QuickBooks 3-way match, Xero 3-way matching, accounts payable reconciliation excel, duplicate invoice checker" />
 <meta property="og:title" content="Free 3-Way Match Invoice Checker — 100% Offline AP Audit Tool" />
 <meta property="og:description" content="Cross-check Purchase Orders, Receiving Reports (GRN), and Vendor Invoices in your browser with zero uploads. Upgrade for unlimited rows, 5-tab Excel export, and white-label reporting." />
@@ -33,10 +33,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does QuickBooks Online or Xero have built-in 3-way matching?",
+      "name": "What does a 3-way match check?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. QuickBooks Online and Xero support basic 2-way PO-to-bill matching but lack a native Goods Receipt (GRN) module and configurable variance tolerances. This offline tool bridges that gap using standard CSV exports."
+        "text": "It compares each vendor invoice line with the purchase order and with what was received, and flags duplicate bills, over-billing, price differences and vendor or currency mismatches before you pay."
       }
     },
     {
@@ -102,7 +102,7 @@
 <header>
   <div class="tag">100% Client-Side &bull; Zero Cloud Uploads</div>
   <h1>Free 3-Way Match Invoice Checker<br/>(PO &harr; Receiving &harr; Vendor Invoice)</h1>
-  <p>Cross-check up to 25 invoice lines right in your browser to spot duplicate bills, over-billing, vendor mismatches, and price creep. Built for QuickBooks Online, Xero, NetSuite, and Excel teams.</p>
+  <p>Cross-check up to 25 invoice lines right in your browser to spot duplicate bills, over-billing, vendor mismatches, and price creep. Works with any three CSV files that use the column names below.</p>
   <div class="hero-cta">
     <a href="#checker" class="btn btn-cta">&#9889; Try Free Browser Checker</a>
     <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-ghost">Get Full Unlimited Offline Suite ($39.20 Launch Offer) &rarr;</a>
@@ -114,7 +114,8 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
       <div>
         <h2 style="font-size:18px;color:var(--primary);">Interactive 3-Way Match Checker (Free up to 25 Invoice Lines)</h2>
-        <p style="font-size:13px;color:var(--muted);">Files stay 100% on your computer. Click "Load Sample Data" to see it catch $10,215 in AP exceptions instantly.</p>
+        <p style="font-size:13px;color:var(--muted);">Files stay 100% on your computer. Click "Load Sample AP Data" to see it hold $10,215 of the sample invoices for review.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px;"><strong>Column names it reads</strong> &mdash; Purchase orders: po_number, line_number, vendor_id, vendor_name, sku, description, po_qty, po_unit_price, currency, po_date. Receiving: grn_number, po_number, line_number, sku, received_qty, receipt_date. Invoices: invoice_number, po_number, line_number, vendor_id, vendor_name, sku, invoiced_qty, invoiced_unit_price, currency, invoice_date.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-accent" id="btnSample">&#9889; Load Sample AP Data</button>
@@ -132,8 +133,9 @@
 
     <div id="resultsArea" class="hidden">
       <div id="limitNote" class="hidden" style="background:#FEF3C7;color:#92400E;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:12px;">
-        Free web checker evaluated the first 25 invoice rows. <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite" target="_blank" style="color:#92400E;font-weight:800;">Upgrade to the Full Offline Suite ($49 one-time)</a> for unlimited rows + 5-tab Excel export.
+        Only the first 25 invoice rows were checked. Later rows were not read, so a duplicate or an extra bill further down is not caught here, and items received but not billed are not listed. <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite" target="_blank" style="color:#92400E;font-weight:800;">Upgrade to the Full Offline Suite ($49 one-time)</a> for unlimited rows + 5-tab Excel export.
       </div>
+      <div id="warn" class="hidden" role="alert" style="background:#FEF3C7;color:#7A5B00;border:1px solid #F4D47C;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:13px;font-weight:600;white-space:pre-line;"></div>
       <div class="kpi-row">
         <div class="kpi-card"><div class="kpi-label">Invoiced Lines</div><div class="kpi-num" id="kpiLines">0</div></div>
         <div class="kpi-card" style="border-top-color:#10B981;"><div class="kpi-label">Match Rate</div><div class="kpi-num" id="kpiMatchRate">0%</div></div>
@@ -147,7 +149,7 @@
   <section class="upsell-box">
     <div>
       <h2>Need Unlimited Rows, 5-Tab Audit Excel Reports &amp; ERP Presets?</h2>
-      <p>Get the complete <strong>Automated 3-Way Match Reconciliation Suite v2.0</strong> — includes the Zero-Install Offline App (unlimited rows + 5-tab <code>.xlsx</code> export), Live-Formula Excel Template, Python Multi-Entity Batch Engine, and QuickBooks / Xero / NetSuite presets. One-time purchase, zero monthly fees.</p>
+      <p>Get the complete <strong>Automated 3-Way Match Reconciliation Suite</strong> — includes the Zero-Install Offline App (unlimited rows + 5-tab <code>.xlsx</code> export), Live-Formula Excel Template, Python Multi-Entity Batch Engine, and QuickBooks / Xero / NetSuite presets. One-time purchase, zero monthly fees.</p>
     </div>
     <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-cta" style="font-size:15.5px;padding:14px 26px;">Get Full Suite — 20% Off ($39.20) &rarr;</a>
   </section>
@@ -156,13 +158,13 @@
     <h2 style="font-size:18px;color:var(--primary);margin-bottom:14px;">Free Web Checker vs. Full Offline Reconciliation Suite</h2>
     <div class="tbl-wrap" style="max-height:none;">
       <table class="compare-table">
-        <thead><tr><th>Feature</th><th>Free Web Checker</th><th>Full Offline Suite ($49 / $129 / $299)</th></tr></thead>
+        <thead><tr><th>Feature</th><th>Free Web Checker</th><th>Full Offline Suite ($49 one-time)</th></tr></thead>
         <tbody>
-          <tr><td>Invoice line limit</td><td>Up to 25 lines</td><td><strong>Unlimited lines (10,000+ tested)</strong></td></tr>
+          <tr><td>Invoice line limit</td><td>Up to 25 lines</td><td><strong>No set limit in the app (tested with 12,000 lines). The Excel template holds 1,000 rows per data tab.</strong></td></tr>
           <tr><td>Formatted 5-Tab Audit Excel Export (.xlsx)</td><td>Not included</td><td><strong>Included (Executive Summary + Chart + Exceptions + SHA-256 Trail)</strong></td></tr>
           <tr><td>Native Formula-Driven Excel Template (.xlsx)</td><td>Not included</td><td><strong>Included (Zero macros, works in Excel &amp; Google Sheets)</strong></td></tr>
-          <tr><td>QuickBooks Online, Xero, NetSuite &amp; SAP Presets</td><td>Generic CSV only</td><td><strong>All 5 ERP Presets + Visual Column Mapper</strong></td></tr>
-          <tr><td>White-Label Branding &amp; Multi-Entity Batch Mode</td><td>Not included</td><td><strong>Included in Finance Team &amp; Advisory Tiers</strong></td></tr>
+          <tr><td>QuickBooks Online, Xero, NetSuite &amp; SAP Presets</td><td>Generic CSV only</td><td><strong>QuickBooks, Xero, NetSuite and SAP presets + column mapper for any other names</strong></td></tr>
+          <tr><td>Your own report branding &amp; multi-entity batch mode</td><td>Not included</td><td><strong>Included (batch mode uses the Python script)</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -170,8 +172,8 @@
 
   <section class="panel faq">
     <h2 style="font-size:18px;color:var(--primary);margin-bottom:8px;">Frequently Asked Questions</h2>
-    <h3>Why doesn't QuickBooks Online or Xero do 3-way matching?</h3>
-    <p>QuickBooks Online and Xero only link Purchase Orders to Bills (2-way matching) and lack a native Goods Received Note (GRN) module or automated price/quantity tolerance engine. Exporting your PO, receiving log, and bills to this offline suite gives you enterprise-grade 3-way match controls without paying $100–$1,000/month for AP SaaS.</p>
+    <h3>How do I use it with QuickBooks Online or Xero?</h3>
+    <p>Export your purchase orders and bills to CSV, and keep a receiving log of what arrived. The full suite has column presets for QuickBooks, Xero, NetSuite and SAP exports, and you can map any other column names yourself. It then compares ordered, received and billed quantities and prices, line by line.</p>
     <h3>Does this work on locked-down corporate laptops?</h3>
     <p>Yes. The included Offline App (<code>3WayMatch_App.html</code>) runs directly inside Chrome, Edge, or Safari without installing Python or running <code>.exe</code> installers, and the native <code>3WayMatch_Template.xlsx</code> uses standard Excel formulas with zero macros.</p>
   </section>
@@ -182,7 +184,7 @@
   <a href="https://mmmarinov.github.io/free-3-way-match-checker/" style="color:var(--primary);font-weight:700;margin:0 6px;">3-Way Match Checker</a>
   <a href="https://mmmarinov.github.io/free-landed-cost-roas-calculator/" style="color:var(--primary);font-weight:700;margin:0 6px;">Landed Cost &amp; ROAS</a>
   <a href="https://mmmarinov.github.io/free-burdened-labor-calculator/" style="color:var(--primary);font-weight:700;margin:0 6px;">Burdened Labor Calculator</a>
-  <a href="https://marinovmartin.gumroad.com/l/smb-offline-finance-bundle?code=LAUNCH20" target="_blank" style="color:var(--primary);font-weight:700;margin:0 6px;">All 3 Suites Bundle (Save 35%)</a>
+  <a href="https://marinovmartin.gumroad.com/l/smb-offline-finance-bundle?code=LAUNCH20" target="_blank" style="color:var(--primary);font-weight:700;margin:0 6px;">All 3 Suites Bundle</a>
 </footer>
 
 <script>
@@ -323,8 +325,21 @@ function sha256Hex(str) {
   return Array.from(H).map(x => x.toString(16).padStart(8, "0")).join("");
 }
 
+function detectDelimiter(clean) {
+  const counts = { ",": 0, ";": 0, "\t": 0 };
+  let inQ = false, seen = false;
+  for (const ch of clean) {
+    if (ch === '"') inQ = !inQ;
+    else if (ch === "\n" && !inQ) { if (seen) break; }
+    else if (!inQ && ch in counts) counts[ch]++;
+    if (ch.trim()) seen = true;
+  }
+  return Object.keys(counts).reduce((a, b) => counts[b] > counts[a] ? b : a, ",");
+}
+
 function parseCSV(text) {
   const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const delim = detectDelimiter(clean);
   const rows = [];
   let row = [], cell = "", inQuotes = false;
   for (let i = 0; i < clean.length; i++) {
@@ -335,7 +350,7 @@ function parseCSV(text) {
       else { cell += ch; }
     } else {
       if (ch === '"') { inQuotes = true; }
-      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === delim) { row.push(cell); cell = ""; }
       else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
       else { cell += ch; }
     }
@@ -352,14 +367,18 @@ function parseCSV(text) {
   return { headers, rows: objs };
 }
 
-function parseNum(v) {
+function readNum(v) {
   let s = String(v ?? "").trim();
-  if (!s) return 0;
+  if (!s) return null;
   if (/^\(.*\)$/.test(s)) s = "-" + s.slice(1, -1);
-  s = s.replace(/^(USD|CAD|EUR|GBP|AUD|JPY|CHF|INR)\s*/i, "");
-  s = s.replace(/[$€£¥₹,\s]/g, "");
+  s = s.replace(/(USD|CAD|EUR|GBP|AUD|JPY|CHF|INR)/gi, "").replace(/[$€£¥₹\s]/g, "");
+  if (/^\d.*-$/.test(s)) s = "-" + s.slice(0, -1);
+  if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
+  else s = s.replace(/,/g, "");
+  if (s === "" || s === "-") return null;
   const n = Number(s);
-  return Number.isFinite(n) ? n : 0;
+  return Number.isFinite(n) ? n : null;
 }
 
 function normLineNum(v) {
@@ -367,27 +386,34 @@ function normLineNum(v) {
   return s || "0";
 }
 
-function normalizeRows(rows, mapping, label) {
+function normalizeRows(rows, mapping, label, notices) {
   if (!rows) return [];
   const present = new Set(rows.length ? Object.keys(rows[0]) : []);
   const missing = [];
   for (const [dst, src] of Object.entries(mapping)) {
-    if (src && !present.has(src) && (!OPTIONAL_FIELDS.has(dst) || src !== "")) {
-      missing.push(src);
+    if (src && !present.has(src)) {
+      if (OPTIONAL_FIELDS.has(dst)) { if (rows.length && (dst === "currency" || dst === "line_number")) notices.push(`${label}: no "${src}" column, so ${dst === "currency" ? "currency was not checked" : "lines were matched by PO number and SKU only"}.`); }
+      else missing.push(src);
     }
   }
   if (rows.length && missing.length) {
-    throw new Error(`[${label}] Missing column(s): ${[...new Set(missing)].join(", ")}. Expand the Visual ERP Column Mapper to assign your headers.`);
+    throw new Error(`[${label}] Missing column(s): ${[...new Set(missing)].join(", ")}. Rename the headers in your file to match the list above, or use the full suite, which can map any column names.`);
   }
   const upperKeys = new Set(["po_number", "sku", "vendor_id", "currency", "invoice_number", "grn_number"]);
   const numKeys = new Set(["po_qty", "po_unit_price", "received_qty", "invoiced_qty", "invoiced_unit_price"]);
-  return rows.map(r => {
-    const o = {};
+  return rows.map((r, idx) => {
+    const o = { _row: idx + 2 };
+    const lineSrc = mapping.line_number;
+    o._no_line = !(lineSrc && present.has(lineSrc) && String(r[lineSrc] ?? "").trim() !== "");
     for (const [dst, src] of Object.entries(mapping)) {
       let val = (src && present.has(src)) ? String(r[src] ?? "").trim() : (dst === "line_number" ? "1" : "");
       if (upperKeys.has(dst)) val = val.toUpperCase();
       if (dst === "line_number") val = normLineNum(val);
-      if (numKeys.has(dst)) val = parseNum(val);
+      if (numKeys.has(dst)) {
+        const n = readNum(val);
+        if (n === null) notices.push(`${label} row ${idx + 2}: "${val}" in ${src} is not a number. It was counted as 0.`);
+        val = n === null ? 0 : n;
+      }
       o[dst] = val;
     }
     return o;
@@ -395,9 +421,20 @@ function normalizeRows(rows, mapping, label) {
 }
 
 function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
-  const po = normalizeRows(poRows, state.mapping.po, "PO");
-  const grn = normalizeRows(grnRows, state.mapping.grn, "GRN");
-  const inv = normalizeRows(invRows, state.mapping.inv, "INVOICE");
+  const notices = [];
+  const po = normalizeRows(poRows, state.mapping.po, "PO", notices);
+  const grn = normalizeRows(grnRows, state.mapping.grn, "GRN", notices);
+  const inv = normalizeRows(invRows, state.mapping.inv, "INVOICE", notices);
+
+  // Exports without line numbers can list the same item twice on one bill. That is only a
+  // duplicate when more was billed than received or ordered.
+  const billed = new Map(), limit = new Map();
+  const gk = r => `${r.po_number}|${r.line_number}|${r.sku}`;
+  inv.forEach(r => billed.set(gk(r), (billed.get(gk(r)) || 0) + r.invoiced_qty));
+  const sumBy = (rows, f) => { const m = new Map(); rows.forEach(r => m.set(gk(r), (m.get(gk(r)) || 0) + r[f])); return m; };
+  const recQ = sumBy(grn, "received_qty"), poQ = sumBy(po, "po_qty");
+  billed.forEach((q, k) => limit.set(k, q <= Math.min(recQ.get(k) || 0, poQ.get(k) || 0) + 1e-9));
+  const isRepeatedLine = r => r._no_line && limit.get(gk(r));
 
   // Duplicate detection
   const exactCount = new Map();
@@ -427,7 +464,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
   const exactDupMatchKeys = new Set();
   inv.forEach(r => {
     const ek = `${r.vendor_id}|${r.invoice_number}|${r.po_number}|${r.line_number}|${r.sku}`;
-    if ((exactCount.get(ek) || 0) > 1) {
+    if ((exactCount.get(ek) || 0) > 1 && !isRepeatedLine(r)) {
       exactDupMatchKeys.add(`${r._match_po}|${r.line_number}|${r.sku}`);
       dupRecords.push({
         duplicate_type: "EXACT_DUPLICATE_LINE", vendor_id: r.vendor_id, vendor_name: r.vendor_name,
@@ -437,9 +474,11 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
       });
     }
   });
+  const nearInvoices = new Set();
   invHeaders.forEach(h => {
     const nk = `${h.vendor_id}|${h.invoice_date}|${h.total_round.toFixed(2)}|${h.currency}`;
     if (h.total_round > 0 && (nearCount.get(nk) || 0) > 1) {
+      nearInvoices.add(`${h.vendor_id}|${h.invoice_number}`);
       dupRecords.push({
         duplicate_type: "SUSPECT_NEAR_DUPLICATE", vendor_id: h.vendor_id, vendor_name: h.vendor_name,
         invoice_number: h.invoice_number, invoice_date: h.invoice_date, po_number: [...h.pos].sort().join(", "),
@@ -460,7 +499,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
         po_currency: "", inv_currency: "",
         po_qty: 0, po_extended: 0, has_po: false,
         received_qty: 0, grn_set: new Set(), has_grn: false,
-        invoiced_qty: 0, invoiced_extended: 0, inv_set: new Set(), invoice_count: 0, has_inv: false,
+        invoiced_qty: 0, invoiced_extended: 0, inv_set: new Set(), invoice_count: 0, has_inv: false, inv_lines: [],
         has_exact_duplicate: exactDupMatchKeys.has(k)
       });
     }
@@ -498,7 +537,12 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     rec.invoiced_extended += r.line_amount;
     if (r.invoice_number) rec.inv_set.add(r.invoice_number);
     rec.invoice_count += 1;
+    rec.inv_lines.push(r);
   });
+
+  const round2 = n => Math.round(n * 100) / 100;
+  const sumAbs = rows => round2(rows.reduce((s, x) => s + Math.abs(x.line_amount), 0));
+  const uniq = rows => [...new Set(rows)].join(", ");
 
   const ledger = [];
   mapAll.forEach(r => {
@@ -514,6 +558,15 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     const invoice_numbers = [...r.inv_set].sort().join(", ");
     const vendor_id = r.po_vendor_id || r.inv_vendor_id;
     const vendor_name = r.po_vendor_name || r.inv_vendor_name;
+
+    // Every invoice on the line is checked, not only the first one
+    const badVendor = tol.require_vendor_match && r.po_vendor_id ? r.inv_lines.filter(x => x.vendor_id && x.vendor_id !== r.po_vendor_id) : [];
+    const badCurrency = tol.require_currency_match && r.po_currency ? r.inv_lines.filter(x => x.currency && x.currency !== r.po_currency) : [];
+    const badPrice = r.inv_lines.filter(x => {
+      const d = x.invoiced_unit_price - po_unit_price, base = Math.abs(x.invoiced_qty * po_unit_price);
+      return ((po_unit_price && Math.abs(d / po_unit_price) > tol.unit_price_pct) || Math.abs(d) > tol.unit_price_abs)
+        && Math.abs(d * x.invoiced_qty) > Math.max(tol.extended_amount_abs, base * tol.extended_amount_pct);
+    });
 
     let match_status, routing_action, exception_reason, financial_exposure = 0;
 
@@ -536,17 +589,17 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
         match_status = "RECEIVED_NOT_INVOICED"; routing_action = "ACCRUAL_REVIEW";
         exception_reason = `Goods received (${r.received_qty}); pending vendor invoice (GRNI accrual)`;
       }
-    } else if (tol.require_vendor_match && r.po_vendor_id && r.inv_vendor_id && r.po_vendor_id !== r.inv_vendor_id) {
+    } else if (badVendor.length) {
       match_status = "VENDOR_MISMATCH"; routing_action = "AUTO_HOLD";
-      exception_reason = `Invoice vendor (${r.inv_vendor_id} ${r.inv_vendor_name}) != PO vendor (${r.po_vendor_id} ${r.po_vendor_name})`;
-      financial_exposure = Math.round(Math.abs(r.invoiced_extended) * 100) / 100;
+      exception_reason = `Invoice ${uniq(badVendor.map(x => x.invoice_number))} vendor (${uniq(badVendor.map(x => (x.vendor_id + " " + x.vendor_name).trim()))}) != PO vendor (${r.po_vendor_id} ${r.po_vendor_name})`;
+      financial_exposure = sumAbs(badVendor);
     } else if (r.has_inv && (r.invoiced_qty < 0 || r.invoiced_extended < 0)) {
       match_status = "CREDIT_MEMO"; routing_action = "MANUAL_REVIEW";
       exception_reason = `Negative invoice/credit memo line (${r.invoiced_qty} units, ${r.invoiced_extended.toFixed(2)})`;
-    } else if (tol.require_currency_match && r.po_currency && r.inv_currency && r.po_currency !== r.inv_currency) {
+    } else if (badCurrency.length) {
       match_status = "CURRENCY_MISMATCH"; routing_action = "AUTO_HOLD";
-      exception_reason = `PO currency (${r.po_currency}) != Invoice currency (${r.inv_currency})`;
-      financial_exposure = Math.round(r.invoiced_extended * 100) / 100;
+      exception_reason = `Invoice ${uniq(badCurrency.map(x => x.invoice_number))} currency (${uniq(badCurrency.map(x => x.currency))}) != PO currency (${r.po_currency})`;
+      financial_exposure = sumAbs(badCurrency);
     } else if (r.has_inv && r.received_qty <= 0) {
       match_status = "MISSING_RECEIPT"; routing_action = "AUTO_HOLD";
       exception_reason = `Invoiced ${r.invoiced_qty} units with 0 units recorded on GRN`;
@@ -577,6 +630,12 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
         match_status = "QTY_VARIANCE"; routing_action = "MANUAL_REVIEW";
         exception_reason = `Invoiced qty (${r.invoiced_qty}) differs from received qty (${r.received_qty})`;
         financial_exposure = Math.round(amt_diff * 100) / 100;
+      } else if (badPrice.length) {
+        match_status = "PRICE_VARIANCE"; routing_action = "MANUAL_REVIEW";
+        const diffs = badPrice.map(x => (x.invoiced_unit_price - po_unit_price) * x.invoiced_qty);
+        const over = diffs.filter(d => d > 0).reduce((a, b) => a + b, 0), under = -diffs.filter(d => d < 0).reduce((a, b) => a + b, 0);
+        exception_reason = `Prices average out, but invoice ${badPrice.map(x => `${x.invoice_number} is at ${x.invoiced_unit_price.toFixed(2)}`).join(" and ")} vs PO ${po_unit_price.toFixed(2)}`;
+        financial_exposure = round2(Math.max(over, under));
       } else if (!tol.allow_partial_receipt_invoicing && r.received_qty < r.po_qty) {
         match_status = "PARTIAL_RECEIPT"; routing_action = "MANUAL_REVIEW";
         exception_reason = `Partial delivery invoiced (${r.received_qty}/${r.po_qty}); partial invoicing disabled`;
@@ -586,6 +645,10 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
         if (amt_diff > 0) exception_reason = `Matched within tolerance (variance ${amount_variance_vs_receipt>=0?"+":""}${amount_variance_vs_receipt.toFixed(2)})`;
         else if (r.received_qty < r.po_qty) exception_reason = `Partial delivery matched (${r.received_qty}/${r.po_qty} received & invoiced)`;
         else exception_reason = "Exact 3-way match";
+        const near = r.inv_lines.filter(x => nearInvoices.has(`${x.vendor_id}|${x.invoice_number}`));
+        const noVendor = tol.require_vendor_match && r.po_vendor_id ? r.inv_lines.filter(x => !x.vendor_id) : [];
+        if (near.length) { routing_action = "MANUAL_REVIEW"; exception_reason = `Matched, but ${uniq(near.map(x => x.invoice_number))} may be a duplicate: another invoice has the same vendor, date and total`; }
+        else if (noVendor.length) { routing_action = "MANUAL_REVIEW"; exception_reason = `Matched, but invoice ${uniq(noVendor.map(x => x.invoice_number))} has no vendor ID to check against the PO`; }
       }
     }
 
@@ -605,6 +668,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
   const invoicedLines = ledger.filter(x => x.has_inv);
   const matchedLines = invoicedLines.filter(x => x.match_status === "MATCHED").length;
   const exceptionLines = invoicedLines.length - matchedLines;
+  const reviewMatched = invoicedLines.filter(x => x.match_status === "MATCHED" && x.routing_action !== "AUTO_APPROVE").length;
   const statusCounts = {}, statusExp = {};
   ledger.forEach(x => {
     statusCounts[x.match_status] = (statusCounts[x.match_status] || 0) + 1;
@@ -618,6 +682,8 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     invoiced_lines_evaluated: invoicedLines.length,
     matched_invoiced_lines: matchedLines,
     exception_invoiced_lines: exceptionLines,
+    auto_approved_lines: matchedLines - reviewMatched,
+    matched_lines_needing_review: reviewMatched,
     auto_match_rate_pct: invoicedLines.length ? Math.round((matchedLines / invoicedLines.length) * 10000) / 100 : 0,
     exception_rate_pct: invoicedLines.length ? Math.round((exceptionLines / invoicedLines.length) * 10000) / 100 : 0,
     total_po_value: Math.round(ledger.reduce((s, x) => s + x.po_extended, 0) * 100) / 100,
@@ -626,11 +692,12 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     duplicate_flags_count: dupRecords.length,
     status_breakdown_counts: statusCounts,
     status_breakdown_exposure: statusExp,
+    data_notices: notices,
     tolerances_applied: tol,
     input_hashes: { ...state.hashes }
   };
 
-  return { ledger, exceptions: ledger.filter(x => x.match_status !== "MATCHED"), duplicates: dupRecords, summary };
+  return { ledger, exceptions: ledger.filter(x => x.routing_action !== "AUTO_APPROVE"), duplicates: dupRecords, summary };
 }
 
 function fmtMoney(n) {
@@ -639,7 +706,7 @@ function fmtMoney(n) {
   return sign + "$" + Math.abs(num).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function fmtPct(n) { return (Number(n || 0) * 100).toFixed(2) + "%"; }
-function escHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 
 function statusPillClass(st) {
   if (st === "MATCHED") return "pill-green";
@@ -794,10 +861,11 @@ function loadFreeFile(key, filename, text) {
   const parsed = parseCSV(text);
   state.raw[key] = parsed.rows;
   state.headers[key] = parsed.headers;
-  state.hashes[key] = sha256Hex(text);
   document.getElementById("drop" + key.toUpperCase()).classList.add("loaded");
   document.getElementById("status" + key.toUpperCase()).textContent = `Loaded ${filename} (${parsed.rows.length} rows)`;
   document.getElementById("btnRun").disabled = !(state.raw.po && state.raw.grn && state.raw.inv);
+  document.getElementById("resultsArea").classList.add("hidden");
+  showError(parsed.rows.length ? "" : `${filename} has no data rows.`);
 }
 ["po","grn","inv"].forEach(k => {
   document.getElementById("file" + k.toUpperCase()).addEventListener("change", e => {
@@ -810,9 +878,16 @@ function runFreeMatch() {
   try {
     showError("");
     const invRows = state.raw.inv.slice(0, 25);
+    if (!invRows.length) throw new Error("The invoice file has no data rows.");
     document.getElementById("limitNote").classList.toggle("hidden", state.raw.inv.length <= 25);
     const tol = { unit_price_pct:0.02, unit_price_abs:1, qty_pct:0, qty_abs:0, extended_amount_pct:0.01, extended_amount_abs:5, allow_partial_receipt_invoicing:true, require_currency_match:true, require_vendor_match:true };
     const run = runReconciliationEngine(state.raw.po, state.raw.grn, invRows, tol, { firm_name:"", client_name:"", report_title:"3-Way Match", primary_color:"#1B365D" });
+    // With more than 25 rows, items billed only in the rows not read must not look unbilled.
+    const limited = state.raw.inv.length > 25;
+    if (limited) run.ledger = run.ledger.filter(r => r.match_status !== "RECEIVED_NOT_INVOICED");
+    const notes = run.summary.data_notices, nb = document.getElementById("warn");
+    nb.classList.toggle("hidden", !notes.length);
+    nb.textContent = notes.length ? "Please check your data:\n" + notes.slice(0, 8).join("\n") + (notes.length > 8 ? `\n...and ${notes.length - 8} more.` : "") : "";
     document.getElementById("resultsArea").classList.remove("hidden");
     document.getElementById("kpiLines").textContent = run.summary.invoiced_lines_evaluated;
     document.getElementById("kpiMatchRate").textContent = run.summary.auto_match_rate_pct.toFixed(1) + "%";
@@ -820,7 +895,7 @@ function runFreeMatch() {
     document.getElementById("kpiDupCnt").textContent = run.summary.duplicate_flags_count;
     document.getElementById("tabTableWrap").innerHTML = `<table><thead><tr><th>Status</th><th>Routing</th><th class="num">Exposure</th><th>Reason</th><th>PO #</th><th>SKU</th><th>Vendor</th><th>Invoice #</th></tr></thead><tbody>` +
       run.ledger.map(r => `<tr><td><span class="pill ${statusPillClass(r.match_status)}">${escHtml(r.match_status)}</span></td><td><strong>${escHtml(r.routing_action)}</strong></td><td class="num"><strong>${fmtMoney(r.financial_exposure)}</strong></td><td>${escHtml(r.exception_reason)}</td><td>${escHtml(r.po_number)}</td><td>${escHtml(r.sku)}</td><td>${escHtml(r.vendor_name)}</td><td>${escHtml(r.invoice_numbers)}</td></tr>`).join("") + `</tbody></table>`;
-  } catch (err) { showError(err.message || String(err)); }
+  } catch (err) { document.getElementById("resultsArea").classList.add("hidden"); showError(err.message || String(err)); }
 }
 
 document.getElementById("btnRun").addEventListener("click", runFreeMatch);
