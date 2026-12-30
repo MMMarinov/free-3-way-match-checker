@@ -194,8 +194,8 @@
 const FIELDS = {
   "po": [
     ["po_number", "PO number", true, ["ponumber", "pono", "ponum", "po", "purchaseordernumber", "purchaseorderno", "purchaseorder", "purchasingdocument", "ordernumber", "orderno", "documentnumber", "documentno", "num"]],
-    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "suppliername", "contactname"]],
-    ["vendor_name", "Vendor name", false, ["vendorname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
+    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "vendordisplayname", "suppliername", "contactname"]],
+    ["vendor_name", "Vendor name", false, ["vendorname", "vendordisplayname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
     ["sku", "Item", true, ["sku", "itemcode", "itemnumber", "itemno", "partnumber", "partno", "productcode", "stockcode", "inventoryitemcode", "material", "productservice", "productservicefullname", "productservicename", "item", "itemname", "product", "productname"]],
     ["po_qty", "Quantity ordered", true, ["poqty", "orderedqty", "qtyordered", "orderquantity", "orderqty", "quantityordered", "orderedquantity", "quantity", "qty"]],
     ["po_unit_price", "Unit price", true, ["pounitprice", "unitprice", "rate", "unitcost", "directunitcost", "netprice", "unitamount", "price"]],
@@ -215,8 +215,8 @@ const FIELDS = {
   "inv": [
     ["invoice_number", "Invoice number", true, ["invoicenumber", "invoiceno", "invoice", "billnumber", "billno", "vendorinvoiceno", "documentnumber", "documentno", "num"]],
     ["po_number", "PO number", true, ["ponumber", "pono", "ponum", "po", "purchaseordernumber", "purchaseorderno", "purchaseorder", "purchasingdocument", "ordernumber", "orderno", "createdfrom"]],
-    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "suppliername", "contactname"]],
-    ["vendor_name", "Vendor name", false, ["vendorname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
+    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "vendordisplayname", "suppliername", "contactname"]],
+    ["vendor_name", "Vendor name", false, ["vendorname", "vendordisplayname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
     ["sku", "Item", true, ["sku", "itemcode", "itemnumber", "itemno", "partnumber", "partno", "productcode", "stockcode", "inventoryitemcode", "material", "productservice", "productservicefullname", "productservicename", "item", "itemname", "product", "productname"]],
     ["invoiced_qty", "Quantity billed", true, ["invoicedqty", "qtyinvoiced", "billedqty", "qtybilled", "quantityinvoiced", "quantitybilled", "quantity", "qty"]],
     ["invoiced_unit_price", "Unit price", true, ["invoicedunitprice", "unitprice", "rate", "unitcost", "directunitcost", "netprice", "unitamount", "price"]],
@@ -239,6 +239,12 @@ function autoMatch(key, headers, prefer = {}) {
     if (prefer[f] && headers.includes(prefer[f])) put(f, prefer[f]);
     else if (prefer[f] === "" && !needed) put(f, "");
   }
+  // A list of open orders that also shows what was received: the document number is the PO number, not a receipt number
+  const num = names.indexOf("num");
+  if (key === "grn" && num >= 0 && names.includes("receivedquantity") && names.includes("poopenbalance")) {
+    if (!("po_number" in map)) put("po_number", headers[num]);
+    if (!("grn_number" in map)) put("grn_number", "");
+  }
   for (const [f, , , aliases] of FIELDS[key]) {
     if (f in map) continue;
     const free = h => !used.has(h) || f === "vendor_id" || f === "vendor_name";
@@ -248,7 +254,7 @@ function autoMatch(key, headers, prefer = {}) {
     if (i < 0 && f === "line_number" && names.includes("material")) i = names.findIndex((n, x) => n === "item" && free(headers[x]));
     put(f, i >= 0 ? headers[i] : "");
   }
-  return map;
+  return Object.fromEntries(FIELDS[key].map(([f]) => [f, map[f]]));
 }
 
 function columnLetter(i) { let s = ""; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }
@@ -475,9 +481,12 @@ function normalizeRows(key, mapping, notices) {
   const upperKeys = new Set(["po_number", "sku", "vendor_id", "currency", "invoice_number", "grn_number"]);
   const numKeys = new Set(["po_qty", "po_unit_price", "received_qty", "invoiced_qty", "invoiced_unit_price"]);
   const clean = v => String(v ?? "").replace(/\s+/g, " ").trim();
-  const out = [], skipped = [...state.skipped[key]];
+  const out = [], skipped = [...state.skipped[key]], stock = [], noNumber = [];
+  const typeCol = key === "inv" ? headers.find(h => normName(h) === "transactiontype") : null;
   for (const r of rows) {
     const o = { _row: r.__n }, first = clean(r.__first);
+    // Purchase reports can also list stock corrections. Those are not bills
+    if (typeCol && /^inventory\b.*\b(adjust|starting value)/i.test(clean(r[typeCol]))) { stock.push(r.__n); continue; }
     for (const [f] of FIELDS[key]) {
       let val = src(f) ? clean(r[src(f)]) : "";
       if (upperKeys.has(f)) val = val.toUpperCase();
@@ -491,6 +500,7 @@ function normalizeRows(key, mapping, notices) {
       const nothing = !o.po_number && !o.sku && !o.invoice_number && !o.grn_number && !vendor && !o.description;
       if (nothing || isTotal(first) || (/^total\b/i.test(first) && !vendor && !price)) { skipped.push(r.__n); continue; }
     }
+    if (key === "inv" && !o.invoice_number) noNumber.push(r.__n);
     o._no_line = !o.line_number;
     o.line_number = normLineNum(o._no_line ? "1" : o.line_number);
     if (!o.vendor_name && o.vendor_id) o.vendor_name = o.vendor_id;
@@ -504,6 +514,8 @@ function normalizeRows(key, mapping, notices) {
   }
   skipped.sort((a, b) => a - b);
   if (skipped.length) notices.push(`${label}: skipped ${skipped.length} heading or total row${skipped.length === 1 ? "" : "s"} (row ${rowList(skipped)}).`);
+  if (stock.length) notices.push(`${label}: left out ${stock.length} stock adjustment${stock.length === 1 ? "" : "s"} (row ${rowList(stock)}). They are not bills.`);
+  if (noNumber.length) notices.push(`${label}: no invoice number on ${noNumber.length} line${noNumber.length === 1 ? "" : "s"} (row ${rowList(noNumber)}). Add it, so that duplicate bills can be found.`);
   return out;
 }
 
@@ -515,6 +527,7 @@ function itemsByPo(rows) {
 }
 function itemList(map) { const a = [...map.keys()]; return a.slice(0, 3).join(", ") + (a.length > 3 ? ` and ${a.length - 3} more` : ""); }
 function whyUnmatched(r, invoices, poItems) {
+  invoices = invoices || "(no number)";
   if (!r.po_number) return `Invoice ${invoices} has no PO number`;
   const items = poItems.get(r.po_number);
   if (!items) return `Invoice ${invoices}: PO ${r.po_number} is not in your PO file`;
