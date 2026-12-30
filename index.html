@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Free 3-Way Match Invoice Checker | Offline PO, GRN &amp; Invoice Reconciliation</title>
 <meta name="description" content="Free browser-based 3-way invoice matching tool for CSV files. Catch duplicate bills, over-billing, vendor mismatches, and price creep 100% locally with zero cloud uploads." />
-<meta name="keywords" content="3-way match tool, three way invoice matching, QuickBooks 3-way match, Xero 3-way matching, accounts payable reconciliation excel, duplicate invoice checker" />
+<meta name="keywords" content="3-way match tool, three way invoice matching, accounts payable reconciliation excel, duplicate invoice checker" />
 <meta property="og:title" content="Free 3-Way Match Invoice Checker — 100% Offline AP Audit Tool" />
 <meta property="og:description" content="Cross-check Purchase Orders, Receiving Reports (GRN), and Vendor Invoices in your browser with zero uploads. Upgrade for unlimited rows, 5-tab Excel export, and white-label reporting." />
 <meta property="og:type" content="website" />
@@ -102,7 +102,7 @@
 <header>
   <div class="tag">100% Client-Side &bull; Zero Cloud Uploads</div>
   <h1>Free 3-Way Match Invoice Checker<br/>(PO &harr; Receiving &harr; Vendor Invoice)</h1>
-  <p>Cross-check up to 25 invoice lines right in your browser to spot duplicate bills, over-billing, vendor mismatches, and price creep. Works with any three CSV files that use the column names below.</p>
+  <p>Cross-check up to 25 invoice lines right in your browser to spot duplicate bills, over-billing, vendor mismatches, and price creep. Works with three CSV files: what you ordered, what arrived, and what you were billed.</p>
   <div class="hero-cta">
     <a href="#checker" class="btn btn-cta">&#9889; Try Free Browser Checker</a>
     <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-ghost">Get Full Unlimited Offline Suite ($39.20 Launch Offer) &rarr;</a>
@@ -115,7 +115,7 @@
       <div>
         <h2 style="font-size:18px;color:var(--primary);">Interactive 3-Way Match Checker (Free up to 25 Invoice Lines)</h2>
         <p style="font-size:13px;color:var(--muted);">Files stay 100% on your computer. Click "Load Sample AP Data" to see it hold $10,215 of the sample invoices for review.</p>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:6px;"><strong>Column names it reads</strong> &mdash; Purchase orders: po_number, line_number, vendor_id, vendor_name, sku, description, po_qty, po_unit_price, currency, po_date. Receiving: grn_number, po_number, line_number, sku, received_qty, receipt_date. Invoices: invoice_number, po_number, line_number, vendor_id, vendor_name, sku, invoiced_qty, invoiced_unit_price, currency, invoice_date.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px;"><strong>What your files need</strong> &mdash; one row for each item. <strong>Purchase orders:</strong> PO number, vendor, item, quantity, unit price. <strong>Goods received:</strong> PO number, item, quantity received. <strong>Invoices:</strong> invoice number, PO number, vendor, item, quantity, unit price. Line number, currency and dates are optional. Common column names are recognized, and title and total rows are skipped. Write PO numbers and items the same way in all three files.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-accent" id="btnSample">&#9889; Load Sample AP Data</button>
@@ -148,8 +148,8 @@
 
   <section class="upsell-box">
     <div>
-      <h2>Need Unlimited Rows, 5-Tab Audit Excel Reports &amp; ERP Presets?</h2>
-      <p>Get the complete <strong>Automated 3-Way Match Reconciliation Suite</strong> — includes the Zero-Install Offline App (unlimited rows + 5-tab <code>.xlsx</code> export), Live-Formula Excel Template, Python Multi-Entity Batch Engine, and QuickBooks / Xero / NetSuite presets. One-time purchase, zero monthly fees.</p>
+      <h2>Need Unlimited Rows, 5-Tab Audit Excel Reports &amp; Column Matching?</h2>
+      <p>Get the complete <strong>Automated 3-Way Match Reconciliation Suite</strong> — includes the Zero-Install Offline App (unlimited rows + 5-tab <code>.xlsx</code> export), Live-Formula Excel Template, Python Multi-Entity Batch Engine, and a screen to match any column names. One-time purchase, zero monthly fees.</p>
     </div>
     <a href="https://marinovmartin.gumroad.com/l/3-way-match-suite?code=LAUNCH20" target="_blank" rel="noopener" class="btn btn-cta" style="font-size:15.5px;padding:14px 26px;">Get Full Suite — 20% Off ($39.20) &rarr;</a>
   </section>
@@ -163,7 +163,7 @@
           <tr><td>Invoice line limit</td><td>Up to 25 lines</td><td><strong>No set limit in the app (tested with 12,000 lines). The Excel template holds 1,000 rows per data tab.</strong></td></tr>
           <tr><td>Formatted 5-Tab Audit Excel Export (.xlsx)</td><td>Not included</td><td><strong>Included (Executive Summary + Chart + Exceptions + SHA-256 Trail)</strong></td></tr>
           <tr><td>Native Formula-Driven Excel Template (.xlsx)</td><td>Not included</td><td><strong>Included (Zero macros, works in Excel &amp; Google Sheets)</strong></td></tr>
-          <tr><td>QuickBooks Online, Xero, NetSuite &amp; SAP Presets</td><td>Generic CSV only</td><td><strong>QuickBooks, Xero, NetSuite and SAP presets + column mapper for any other names</strong></td></tr>
+          <tr><td>Column names</td><td>Common names only</td><td><strong>Common names, and you can choose the columns yourself</strong></td></tr>
           <tr><td>Your own report branding &amp; multi-entity batch mode</td><td>Not included</td><td><strong>Included (batch mode uses the Python script)</strong></td></tr>
         </tbody>
       </table>
@@ -172,8 +172,8 @@
 
   <section class="panel faq">
     <h2 style="font-size:18px;color:var(--primary);margin-bottom:8px;">Frequently Asked Questions</h2>
-    <h3>How do I use it with QuickBooks Online or Xero?</h3>
-    <p>Export your purchase orders and bills to CSV, and keep a receiving log of what arrived. The full suite has column presets for QuickBooks, Xero, NetSuite and SAP exports, and you can map any other column names yourself. It then compares ordered, received and billed quantities and prices, line by line.</p>
+    <h3>How do I get my data out of my accounting system?</h3>
+    <p>Export your purchase orders and your bills to CSV, with one row for each item and its PO number. You also need a list of what arrived. Some accounting systems do not keep one, so you may have to type it. We have not tested with a real export from every system, so try the free checker with your own files first.</p>
     <h3>Does this work on locked-down corporate laptops?</h3>
     <p>Yes. The included Offline App (<code>3WayMatch_App.html</code>) runs directly inside Chrome, Edge, or Safari without installing Python or running <code>.exe</code> installers, and the native <code>3WayMatch_Template.xlsx</code> uses standard Excel formulas with zero macros.</p>
   </section>
@@ -189,35 +189,119 @@
 
 <script>
 
-const PRESETS = {
-  default: {
-    po: { po_number:"po_number", line_number:"line_number", vendor_id:"vendor_id", vendor_name:"vendor_name", sku:"sku", description:"description", po_qty:"po_qty", po_unit_price:"po_unit_price", currency:"currency", po_date:"po_date" },
-    grn: { grn_number:"grn_number", po_number:"po_number", line_number:"line_number", sku:"sku", received_qty:"received_qty", receipt_date:"receipt_date" },
-    inv: { invoice_number:"invoice_number", po_number:"po_number", line_number:"line_number", vendor_id:"vendor_id", vendor_name:"vendor_name", sku:"sku", invoiced_qty:"invoiced_qty", invoiced_unit_price:"invoiced_unit_price", currency:"currency", invoice_date:"invoice_date" }
-  },
-  qbo: {
-    po: { po_number:"Num", line_number:"", vendor_id:"Vendor", vendor_name:"Vendor", sku:"Product/Service", description:"Memo/Description", po_qty:"Qty", po_unit_price:"Rate", currency:"Currency", po_date:"Date" },
-    grn: { grn_number:"Receipt #", po_number:"PO #", line_number:"", sku:"Product/Service", received_qty:"Qty Received", receipt_date:"Receipt Date" },
-    inv: { invoice_number:"Bill No.", po_number:"PO #", line_number:"", vendor_id:"Vendor", vendor_name:"Vendor", sku:"Product/Service", invoiced_qty:"Qty", invoiced_unit_price:"Rate", currency:"Currency", invoice_date:"Bill Date" }
-  },
-  xero: {
-    po: { po_number:"OrderNumber", line_number:"", vendor_id:"ContactName", vendor_name:"ContactName", sku:"InventoryItemCode", description:"Description", po_qty:"Quantity", po_unit_price:"UnitAmount", currency:"Currency", po_date:"OrderDate" },
-    grn: { grn_number:"ReceiptNumber", po_number:"OrderNumber", line_number:"", sku:"InventoryItemCode", received_qty:"ReceivedQuantity", receipt_date:"ReceiptDate" },
-    inv: { invoice_number:"InvoiceNumber", po_number:"Reference", line_number:"", vendor_id:"ContactName", vendor_name:"ContactName", sku:"InventoryItemCode", invoiced_qty:"Quantity", invoiced_unit_price:"UnitAmount", currency:"Currency", invoice_date:"InvoiceDate" }
-  },
-  netsuite: {
-    po: { po_number:"Document Number", line_number:"Line ID", vendor_id:"Vendor ID", vendor_name:"Vendor Name", sku:"Item", description:"Memo", po_qty:"Quantity", po_unit_price:"Rate", currency:"Currency", po_date:"Date" },
-    grn: { grn_number:"Receipt Number", po_number:"Created From", line_number:"Line ID", sku:"Item", received_qty:"Quantity", receipt_date:"Date" },
-    inv: { invoice_number:"Document Number", po_number:"Created From", line_number:"Line ID", vendor_id:"Vendor ID", vendor_name:"Vendor Name", sku:"Item", invoiced_qty:"Quantity", invoiced_unit_price:"Rate", currency:"Currency", invoice_date:"Date" }
-  },
-  sap: {
-    po: { po_number:"Purchasing Document", line_number:"Item", vendor_id:"Vendor", vendor_name:"Vendor Name", sku:"Material", description:"Short Text", po_qty:"Order Quantity", po_unit_price:"Net Price", currency:"Currency", po_date:"Document Date" },
-    grn: { grn_number:"Material Document", po_number:"Purchasing Document", line_number:"Item", sku:"Material", received_qty:"Quantity", receipt_date:"Posting Date" },
-    inv: { invoice_number:"Reference", po_number:"Purchasing Document", line_number:"Item", vendor_id:"Vendor", vendor_name:"Vendor Name", sku:"Material", invoiced_qty:"Quantity", invoiced_unit_price:"Unit Price", currency:"Currency", invoice_date:"Document Date" }
-  }
+// What each file needs. Each field: name, label, needed or not, and the column names it is recognized by
+// (compared without case, spaces or punctuation). The same list is in reconcile_engine.py. Source: build/fields.json
+const FIELDS = {
+  "po": [
+    ["po_number", "PO number", true, ["ponumber", "pono", "ponum", "po", "purchaseordernumber", "purchaseorderno", "purchaseorder", "purchasingdocument", "ordernumber", "orderno", "documentnumber", "documentno", "num"]],
+    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "suppliername", "contactname"]],
+    ["vendor_name", "Vendor name", false, ["vendorname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
+    ["sku", "Item", true, ["sku", "itemcode", "itemnumber", "itemno", "partnumber", "partno", "productcode", "stockcode", "inventoryitemcode", "material", "productservice", "productservicefullname", "productservicename", "item", "itemname", "product", "productname"]],
+    ["po_qty", "Quantity ordered", true, ["poqty", "orderedqty", "qtyordered", "orderquantity", "orderqty", "quantityordered", "orderedquantity", "quantity", "qty"]],
+    ["po_unit_price", "Unit price", true, ["pounitprice", "unitprice", "rate", "unitcost", "directunitcost", "netprice", "unitamount", "price"]],
+    ["line_number", "Line number", false, ["linenumber", "lineno", "line", "lineid", "polinenumber", "polineno", "poline"]],
+    ["description", "Description", false, ["description", "itemdescription", "memodescription", "shorttext", "memo"]],
+    ["currency", "Currency", false, ["currency", "currencycode"]],
+    ["po_date", "Date", false, ["podate", "orderdate", "date", "transactiondate", "documentdate"]]
+  ],
+  "grn": [
+    ["po_number", "PO number", true, ["ponumber", "pono", "ponum", "po", "purchaseordernumber", "purchaseorderno", "purchaseorder", "purchasingdocument", "ordernumber", "orderno", "createdfrom"]],
+    ["sku", "Item", true, ["sku", "itemcode", "itemnumber", "itemno", "partnumber", "partno", "productcode", "stockcode", "inventoryitemcode", "material", "productservice", "productservicefullname", "productservicename", "item", "itemname", "product", "productname"]],
+    ["received_qty", "Quantity received", true, ["receivedqty", "qtyreceived", "quantityreceived", "receivedquantity", "receiptqty", "quantity", "qty"]],
+    ["grn_number", "Receipt number", false, ["grnnumber", "grnno", "grn", "receiptnumber", "receiptno", "receipt", "itemreceipt", "materialdocument", "documentnumber", "documentno", "num"]],
+    ["line_number", "PO line number", false, ["linenumber", "polinenumber", "polineno", "poline", "lineno", "line", "lineid"]],
+    ["receipt_date", "Date", false, ["receiptdate", "receiveddate", "datereceived", "postingdate", "date", "transactiondate"]]
+  ],
+  "inv": [
+    ["invoice_number", "Invoice number", true, ["invoicenumber", "invoiceno", "invoice", "billnumber", "billno", "vendorinvoiceno", "documentnumber", "documentno", "num"]],
+    ["po_number", "PO number", true, ["ponumber", "pono", "ponum", "po", "purchaseordernumber", "purchaseorderno", "purchaseorder", "purchasingdocument", "ordernumber", "orderno", "createdfrom"]],
+    ["vendor_id", "Vendor", true, ["vendorid", "vendorcode", "vendorno", "vendornumber", "supplierid", "suppliercode", "supplierno", "vendor", "supplier", "vendorname", "suppliername", "contactname"]],
+    ["vendor_name", "Vendor name", false, ["vendorname", "suppliername", "contactname", "vendor", "supplier", "vendorid", "supplierid"]],
+    ["sku", "Item", true, ["sku", "itemcode", "itemnumber", "itemno", "partnumber", "partno", "productcode", "stockcode", "inventoryitemcode", "material", "productservice", "productservicefullname", "productservicename", "item", "itemname", "product", "productname"]],
+    ["invoiced_qty", "Quantity billed", true, ["invoicedqty", "qtyinvoiced", "billedqty", "qtybilled", "quantityinvoiced", "quantitybilled", "quantity", "qty"]],
+    ["invoiced_unit_price", "Unit price", true, ["invoicedunitprice", "unitprice", "rate", "unitcost", "directunitcost", "netprice", "unitamount", "price"]],
+    ["line_number", "PO line number", false, ["linenumber", "polinenumber", "polineno", "poline", "lineno", "line", "lineid"]],
+    ["currency", "Currency", false, ["currency", "currencycode"]],
+    ["invoice_date", "Date", false, ["invoicedate", "billdate", "date", "transactiondate", "documentdate"]]
+  ]
 };
+const FILE_LABEL = { po: "PO", grn: "GRN", inv: "INVOICE" };
+const OPTIONAL_FIELDS = new Set(Object.values(FIELDS).flat().filter(f => !f[2]).map(f => f[0]));
+const HEADING = "(Heading above)";
 
-const OPTIONAL_FIELDS = new Set(["line_number", "description", "currency", "po_date", "receipt_date", "invoice_date"]);
+function normName(h) { return String(h ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""); }
+
+// Finds the column for each field. prefer = columns the buyer chose before ("" means: not in my file)
+function autoMatch(key, headers, prefer = {}) {
+  const names = headers.map(normName), map = {}, used = new Set();
+  const put = (f, h) => { map[f] = h; if (h) used.add(h); };
+  for (const [f, , needed] of FIELDS[key]) {
+    if (prefer[f] && headers.includes(prefer[f])) put(f, prefer[f]);
+    else if (prefer[f] === "" && !needed) put(f, "");
+  }
+  for (const [f, , , aliases] of FIELDS[key]) {
+    if (f in map) continue;
+    const free = h => !used.has(h) || f === "vendor_id" || f === "vendor_name";
+    let i = -1;
+    for (const a of aliases) { i = names.findIndex((n, x) => n === a && free(headers[x])); if (i >= 0) break; }
+    // SAP calls the product "Material" and the line number "Item"
+    if (i < 0 && f === "line_number" && names.includes("material")) i = names.findIndex((n, x) => n === "item" && free(headers[x]));
+    put(f, i >= 0 ? headers[i] : "");
+  }
+  return map;
+}
+
+function columnLetter(i) { let s = ""; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }
+
+// Every column gets its own name, so two columns called "Amount" do not overwrite each other
+function headerNames(cells, width) {
+  const seen = new Map();
+  return Array.from({ length: Math.max(width, cells.length) }, (_, i) => {
+    const h = (cells[i] ?? "").trim() || `Column ${columnLetter(i)}`, n = (seen.get(h) || 0) + 1;
+    seen.set(h, n);
+    return n > 1 ? `${h} (${n})` : h;
+  });
+}
+
+const filled = cells => cells.filter(c => c !== "");
+
+// Reports often have title rows on top. The column names are in the first row that fits our fields best
+function findHeaderRow(key, recs, prefer) {
+  const top = recs.slice(0, 50);
+  const score = top.map(r => new Set(Object.values(autoMatch(key, headerNames(r.cells, 0), prefer)).filter(Boolean)).size);
+  const best = Math.max(0, ...score);
+  if (best >= 3) return score.indexOf(best);
+  return Math.max(0, top.findIndex(r => filled(r.cells).length >= 3));
+}
+
+function isTotal(text) { return /^(grand|sub)?[\s-]*totals?\s*:?$|^(grand|sub)?[\s-]*totals?\s+for\b/i.test(text); }
+
+// recs: the rows of the file as { n: row number, cells }. Blank rows are left out
+function buildTable(key, recs, headerIdx, prefer) {
+  if (!recs.length) return { headers: [], rows: [], skipped: [], headerRow: 1 };
+  const body = recs.slice(headerIdx + 1), width = body.reduce((m, r) => Math.max(m, r.cells.length), 0);
+  const head = recs[headerIdx].cells, all = headerNames(head, width);
+  const keep = all.map((_, i) => (head[i] ?? "") !== "" || body.some(r => (r.cells[i] ?? "") !== ""));
+  const headers = all.filter((_, i) => keep[i]), rows = [], skipped = [];
+  let heading = "", hasHeading = false;
+  for (const r of body) {
+    const full = filled(r.cells);
+    if (r.cells.length >= filled(head).length && head.every((h, i) => h === (r.cells[i] ?? ""))) { skipped.push(r.n); continue; }
+    if (full.length === 1 && filled(head).length >= 3) { if (!isTotal(full[0])) heading = full[0]; skipped.push(r.n); continue; }
+    const o = { __n: r.n, __first: full[0], [HEADING]: heading };
+    if (heading) hasHeading = true;
+    all.forEach((h, i) => { if (keep[i]) o[h] = r.cells[i] ?? ""; });
+    rows.push(o);
+  }
+  if (hasHeading) headers.push(HEADING);
+  return { headers, rows, skipped, headerRow: recs[headerIdx].n, mapping: autoMatch(key, headers, prefer) };
+}
+
+function notMatched(key, mapping, headers) {
+  return FIELDS[key].filter(([f, , needed]) => needed && !(mapping[f] && headers.includes(mapping[f]))).map(f => f[1].toLowerCase());
+}
+
+function rowList(list) { return list.slice(0, 10).join(", ") + (list.length > 10 ? ` and ${list.length - 10} more` : ""); }
 
 const SAMPLE_PO_CSV = `po_number,line_number,vendor_id,vendor_name,sku,description,po_qty,po_unit_price,currency,po_date
 PO-1001,1,V-100,Apex Industrial Supply,BOLT-M10,Hex Bolt M10 Box (100ct),50,24.00,USD,2026-11-01
@@ -263,7 +347,8 @@ const state = {
   raw: { po: null, grn: null, inv: null },
   headers: { po: [], grn: [], inv: [] },
   hashes: { po: "", grn: "", inv: "" },
-  mapping: JSON.parse(JSON.stringify(PRESETS.default)),
+  skipped: { po: [], grn: [], inv: [] },
+  mapping: { po: {}, grn: {}, inv: {} },
   lastRun: null,
   activeTab: "exceptions"
 };
@@ -356,15 +441,7 @@ function parseCSV(text) {
     }
   }
   if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
-  const nonEmpty = rows.filter(r => r.some(c => c.trim() !== ""));
-  if (!nonEmpty.length) return { headers: [], rows: [] };
-  const headers = nonEmpty[0].map(h => h.trim());
-  const objs = nonEmpty.slice(1).map(r => {
-    const o = {};
-    headers.forEach((h, idx) => { o[h] = (r[idx] ?? "").trim(); });
-    return o;
-  });
-  return { headers, rows: objs };
+  return rows.map((r, i) => ({ n: i + 1, cells: r.map(c => c.trim()) })).filter(r => r.cells.some(c => c !== ""));
 }
 
 function readNum(v) {
@@ -386,45 +463,79 @@ function normLineNum(v) {
   return s || "0";
 }
 
-function normalizeRows(rows, mapping, label, notices) {
-  if (!rows) return [];
-  const present = new Set(rows.length ? Object.keys(rows[0]) : []);
-  const missing = [];
-  for (const [dst, src] of Object.entries(mapping)) {
-    if (src && !present.has(src)) {
-      if (OPTIONAL_FIELDS.has(dst)) { if (rows.length && (dst === "currency" || dst === "line_number")) notices.push(`${label}: no "${src}" column, so ${dst === "currency" ? "currency was not checked" : "lines were matched by PO number and SKU only"}.`); }
-      else missing.push(src);
-    }
-  }
-  if (rows.length && missing.length) {
-    throw new Error(`[${label}] Missing column(s): ${[...new Set(missing)].join(", ")}. Rename the headers in your file to match the list above, or use the full suite, which can map any column names.`);
-  }
+function normalizeRows(key, mapping, notices) {
+  const rows = state.raw[key], headers = state.headers[key], label = FILE_LABEL[key];
+  if (!rows || !rows.length) return [];
+  const missing = notMatched(key, mapping, headers);
+  if (missing.length) throw new Error(`[${label}] Missing column(s): ${missing.join(", ")}. Rename the headers in your file to match the list above, or use the full suite, where you can choose the columns yourself.`);
+  const present = new Set(headers), src = f => present.has(mapping[f]) ? mapping[f] : "";
+  const labels = Object.fromEntries(FIELDS[key].map(f => [f[0], f[1].toLowerCase()]));
+  if ("currency" in labels && !src("currency")) notices.push(`${label}: no currency column, so currency was not checked.`);
+  if (!src("line_number")) notices.push(`${label}: no line number column, so lines were matched by PO number and item only.`);
   const upperKeys = new Set(["po_number", "sku", "vendor_id", "currency", "invoice_number", "grn_number"]);
   const numKeys = new Set(["po_qty", "po_unit_price", "received_qty", "invoiced_qty", "invoiced_unit_price"]);
-  return rows.map((r, idx) => {
-    const o = { _row: idx + 2 };
-    const lineSrc = mapping.line_number;
-    o._no_line = !(lineSrc && present.has(lineSrc) && String(r[lineSrc] ?? "").trim() !== "");
-    for (const [dst, src] of Object.entries(mapping)) {
-      let val = (src && present.has(src)) ? String(r[src] ?? "").trim() : (dst === "line_number" ? "1" : "");
-      if (upperKeys.has(dst)) val = val.toUpperCase();
-      if (dst === "line_number") val = normLineNum(val);
-      if (numKeys.has(dst)) {
-        const n = readNum(val);
-        if (n === null) notices.push(`${label} row ${idx + 2}: "${val}" in ${src} is not a number. It was counted as 0.`);
-        val = n === null ? 0 : n;
-      }
-      o[dst] = val;
+  const clean = v => String(v ?? "").replace(/\s+/g, " ").trim();
+  const out = [], skipped = [...state.skipped[key]];
+  for (const r of rows) {
+    const o = { _row: r.__n }, first = clean(r.__first);
+    for (const [f] of FIELDS[key]) {
+      let val = src(f) ? clean(r[src(f)]) : "";
+      if (upperKeys.has(f)) val = val.toUpperCase();
+      if (f === "po_number") val = val.replace(/^PURCHASE ORDER\s*#?\s*(?=\S)/, "");
+      o[f] = val;
     }
-    return o;
-  });
+    // Total rows have amounts, but no PO number, item or document number of their own
+    const own = f => o[f] && o[f] !== first.toUpperCase() ? o[f] : "";
+    if (!["po_number", "sku", "invoice_number", "grn_number"].some(own)) {
+      const price = o.po_unit_price ?? o.invoiced_unit_price ?? "", vendor = own("vendor_id");
+      const nothing = !o.po_number && !o.sku && !o.invoice_number && !o.grn_number && !vendor && !o.description;
+      if (nothing || isTotal(first) || (/^total\b/i.test(first) && !vendor && !price)) { skipped.push(r.__n); continue; }
+    }
+    o._no_line = !o.line_number;
+    o.line_number = normLineNum(o._no_line ? "1" : o.line_number);
+    if (!o.vendor_name && o.vendor_id) o.vendor_name = o.vendor_id;
+    for (const f of numKeys) {
+      if (!(f in o)) continue;
+      const n = readNum(o[f]);
+      if (n === null) notices.push(o[f] === "" ? `${label} row ${r.__n}: the ${labels[f]} is empty. It was counted as 0.` : `${label} row ${r.__n}: "${o[f]}" in ${src(f)} is not a number. It was counted as 0.`);
+      o[f] = n === null ? 0 : n;
+    }
+    out.push(o);
+  }
+  skipped.sort((a, b) => a - b);
+  if (skipped.length) notices.push(`${label}: skipped ${skipped.length} heading or total row${skipped.length === 1 ? "" : "s"} (row ${rowList(skipped)}).`);
+  return out;
 }
 
-function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
+// Which items and lines each PO number has, used to explain why something does not match
+function itemsByPo(rows) {
+  const m = new Map();
+  rows.forEach(r => { if (!m.has(r.po_number)) m.set(r.po_number, new Map()); const s = m.get(r.po_number); if (!s.has(r.sku)) s.set(r.sku, new Set()); s.get(r.sku).add(r.line_number); });
+  return m;
+}
+function itemList(map) { const a = [...map.keys()]; return a.slice(0, 3).join(", ") + (a.length > 3 ? ` and ${a.length - 3} more` : ""); }
+function whyUnmatched(r, invoices, poItems) {
+  if (!r.po_number) return `Invoice ${invoices} has no PO number`;
+  const items = poItems.get(r.po_number);
+  if (!items) return `Invoice ${invoices}: PO ${r.po_number} is not in your PO file`;
+  if (items.has(r.sku)) return `Invoice ${invoices}: PO ${r.po_number} has ${r.sku} on line ${[...items.get(r.sku)].join(", ")}, not on line ${r.line_number}`;
+  return `Invoice ${invoices}: PO ${r.po_number} has no item ${r.sku || "(blank)"}. It has ${itemList(items)}`;
+}
+function overlapNotices(po, grn, inv, notices) {
+  const have = new Set(po.map(r => r.po_number));
+  for (const [rows, what] of [[grn, "receiving"], [inv, "invoice"]]) {
+    const own = rows.filter(r => r.po_number);
+    if (po.length && own.length && !own.some(r => have.has(r.po_number))) notices.push(`No PO number in your ${what} file is in your PO file. Check that the PO number column is right in both.`);
+  }
+}
+
+function runReconciliationEngine(tol, branding) {
   const notices = [];
-  const po = normalizeRows(poRows, state.mapping.po, "PO", notices);
-  const grn = normalizeRows(grnRows, state.mapping.grn, "GRN", notices);
-  const inv = normalizeRows(invRows, state.mapping.inv, "INVOICE", notices);
+  const po = normalizeRows("po", state.mapping.po, notices);
+  const grn = normalizeRows("grn", state.mapping.grn, notices);
+  const inv = normalizeRows("inv", state.mapping.inv, notices);
+  overlapNotices(po, grn, inv, notices);
+  const poItems = itemsByPo(po), grnItems = itemsByPo(grn);
 
   // Exports without line numbers can list the same item twice on one bill. That is only a
   // duplicate when more was billed than received or ordered.
@@ -576,7 +687,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
       financial_exposure = Math.round(r.invoiced_extended * 100) / 100;
     } else if (r.has_inv && !r.has_po) {
       match_status = "UNMATCHED_INVOICE"; routing_action = "AUTO_HOLD";
-      exception_reason = `Invoice ${invoice_numbers} has no matching PO/Line/SKU`;
+      exception_reason = whyUnmatched(r, invoice_numbers, poItems);
       financial_exposure = Math.round(r.invoiced_extended * 100) / 100;
     } else if (r.has_po && !r.has_inv) {
       if (!r.has_grn || r.received_qty === 0) {
@@ -603,6 +714,8 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     } else if (r.has_inv && r.received_qty <= 0) {
       match_status = "MISSING_RECEIPT"; routing_action = "AUTO_HOLD";
       exception_reason = `Invoiced ${r.invoiced_qty} units with 0 units recorded on GRN`;
+        const got = grnItems.get(r.po_number);
+        if (got && !got.has(r.sku)) exception_reason += `. Receipts for this PO list ${itemList(got)}`;
       financial_exposure = Math.round(r.invoiced_extended * 100) / 100;
     } else {
       const qty_tol = Math.max(tol.qty_abs, Math.abs(r.received_qty) * tol.qty_pct);
@@ -628,7 +741,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
         financial_exposure = Math.round(amt_diff * 100) / 100;
       } else if (Math.abs(qty_var_inv_vs_grn) > qty_tol) {
         match_status = "QTY_VARIANCE"; routing_action = "MANUAL_REVIEW";
-        exception_reason = `Invoiced qty (${r.invoiced_qty}) differs from received qty (${r.received_qty})`;
+        exception_reason = r.has_po || r.has_inv ? `Invoiced qty (${r.invoiced_qty}) differs from received qty (${r.received_qty})` : `Received ${r.received_qty} of an item that is not on this PO, and it is not billed`;
         financial_exposure = Math.round(amt_diff * 100) / 100;
       } else if (badPrice.length) {
         match_status = "PRICE_VARIANCE"; routing_action = "MANUAL_REVIEW";
@@ -694,6 +807,7 @@ function runReconciliationEngine(poRows, grnRows, invRows, tol, branding) {
     status_breakdown_exposure: statusExp,
     data_notices: notices,
     tolerances_applied: tol,
+    columns_used: JSON.parse(JSON.stringify(state.mapping)),
     input_hashes: { ...state.hashes }
   };
 
@@ -713,32 +827,6 @@ function statusPillClass(st) {
   if (["DUPLICATE_INVOICE","UNMATCHED_INVOICE","OVER_BILLED","MISSING_RECEIPT","CURRENCY_MISMATCH","VENDOR_MISMATCH"].includes(st)) return "pill-red";
   if (["PRICE_VARIANCE","QTY_VARIANCE","CREDIT_MEMO"].includes(st)) return "pill-amber";
   return "pill-blue";
-}
-
-function renderMapper() {
-  const grid = document.getElementById("mapperGrid");
-  const sections = [
-    { key: "po", title: "Purchase Orders (PO)" },
-    { key: "grn", title: "Receiving Reports (GRN)" },
-    { key: "inv", title: "Vendor Invoices" }
-  ];
-  grid.innerHTML = sections.map(sec => {
-    const hdrs = state.headers[sec.key] || [];
-    const fields = Object.keys(state.mapping[sec.key]);
-    const rowsHtml = fields.map(f => {
-      const cur = state.mapping[sec.key][f] || "";
-      const opts = ['<option value="">(None / Default)</option>']
-        .concat(hdrs.map(h => `<option value="${escHtml(h)}" ${h===cur?"selected":""}>${escHtml(h)}</option>`));
-      if (cur && !hdrs.includes(cur)) opts.push(`<option value="${escHtml(cur)}" selected>${escHtml(cur)}</option>`);
-      return `<div class="map-row"><span>${escHtml(f)}</span><select data-sec="${sec.key}" data-field="${f}">${opts.join("")}</select></div>`;
-    }).join("");
-    return `<div class="mapper-box"><h3>${sec.title}</h3>${rowsHtml}</div>`;
-  }).join("");
-  grid.querySelectorAll("select").forEach(sel => {
-    sel.addEventListener("change", e => {
-      state.mapping[e.target.dataset.sec][e.target.dataset.field] = e.target.value;
-    });
-  });
 }
 
 function renderResults() {
@@ -857,33 +945,42 @@ function renderActiveTab() {
 
 
 
+// Text files from Excel on Windows are often not UTF-8
+function decodeFile(buffer) {
+  const b = new Uint8Array(buffer);
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder("utf-16le").decode(b);
+  if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder("utf-16be").decode(b);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (_) { return new TextDecoder("windows-1252").decode(b); }
+}
+
 function loadFreeFile(key, filename, text) {
-  const parsed = parseCSV(text);
-  state.raw[key] = parsed.rows;
-  state.headers[key] = parsed.headers;
+  const recs = parseCSV(text), t = buildTable(key, recs, recs.length ? findHeaderRow(key, recs) : 0);
+  state.raw[key] = t.rows; state.headers[key] = t.headers; state.skipped[key] = t.skipped; state.mapping[key] = t.mapping || {};
+  const need = t.rows.length ? notMatched(key, state.mapping[key], t.headers) : [];
   document.getElementById("drop" + key.toUpperCase()).classList.add("loaded");
-  document.getElementById("status" + key.toUpperCase()).textContent = `Loaded ${filename} (${parsed.rows.length} rows)`;
+  document.getElementById("status" + key.toUpperCase()).textContent = `Loaded ${filename} (${t.rows.length} row${t.rows.length === 1 ? "" : "s"}). ` + (need.length ? `Still needed: ${need.join(", ")}.` : t.rows.length ? "All needed columns found." : "");
   document.getElementById("btnRun").disabled = !(state.raw.po && state.raw.grn && state.raw.inv);
   document.getElementById("resultsArea").classList.add("hidden");
-  showError(parsed.rows.length ? "" : `${filename} has no data rows.`);
+  showError(t.rows.length ? "" : `${filename} has no data rows.`);
 }
 ["po","grn","inv"].forEach(k => {
   document.getElementById("file" + k.toUpperCase()).addEventListener("change", e => {
     const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => loadFreeFile(k, f.name, String(r.result || "")); r.readAsText(f);
+    const r = new FileReader(); r.onload = () => loadFreeFile(k, f.name, decodeFile(r.result)); r.readAsArrayBuffer(f);
   });
 });
 
 function runFreeMatch() {
+  const allRows = state.raw.inv;
   try {
     showError("");
-    const invRows = state.raw.inv.slice(0, 25);
-    if (!invRows.length) throw new Error("The invoice file has no data rows.");
-    document.getElementById("limitNote").classList.toggle("hidden", state.raw.inv.length <= 25);
+    if (!allRows.length) throw new Error("The invoice file has no data rows.");
+    document.getElementById("limitNote").classList.toggle("hidden", allRows.length <= 25);
     const tol = { unit_price_pct:0.02, unit_price_abs:1, qty_pct:0, qty_abs:0, extended_amount_pct:0.01, extended_amount_abs:5, allow_partial_receipt_invoicing:true, require_currency_match:true, require_vendor_match:true };
-    const run = runReconciliationEngine(state.raw.po, state.raw.grn, invRows, tol, { firm_name:"", client_name:"", report_title:"3-Way Match", primary_color:"#1B365D" });
+    state.raw.inv = allRows.slice(0, 25);
+    const run = runReconciliationEngine(tol, { firm_name:"", client_name:"", report_title:"3-Way Match", primary_color:"#1B365D" });
     // With more than 25 rows, items billed only in the rows not read must not look unbilled.
-    const limited = state.raw.inv.length > 25;
+    const limited = allRows.length > 25;
     if (limited) run.ledger = run.ledger.filter(r => r.match_status !== "RECEIVED_NOT_INVOICED");
     const notes = run.summary.data_notices, nb = document.getElementById("warn");
     nb.classList.toggle("hidden", !notes.length);
@@ -896,6 +993,7 @@ function runFreeMatch() {
     document.getElementById("tabTableWrap").innerHTML = `<table><thead><tr><th>Status</th><th>Routing</th><th class="num">Exposure</th><th>Reason</th><th>PO #</th><th>SKU</th><th>Vendor</th><th>Invoice #</th></tr></thead><tbody>` +
       run.ledger.map(r => `<tr><td><span class="pill ${statusPillClass(r.match_status)}">${escHtml(r.match_status)}</span></td><td><strong>${escHtml(r.routing_action)}</strong></td><td class="num"><strong>${fmtMoney(r.financial_exposure)}</strong></td><td>${escHtml(r.exception_reason)}</td><td>${escHtml(r.po_number)}</td><td>${escHtml(r.sku)}</td><td>${escHtml(r.vendor_name)}</td><td>${escHtml(r.invoice_numbers)}</td></tr>`).join("") + `</tbody></table>`;
   } catch (err) { document.getElementById("resultsArea").classList.add("hidden"); showError(err.message || String(err)); }
+  finally { state.raw.inv = allRows; }
 }
 
 document.getElementById("btnRun").addEventListener("click", runFreeMatch);
